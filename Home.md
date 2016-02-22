@@ -146,7 +146,7 @@ private:
     Banner& mBanner;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@magicdimMediationBanner").build();
-//Banner mBanner; (注意Banner的声明周期管理，具体使用可参考Demo)
+//Banner mBanner; (注意Banner的生命周期管理，具体使用可参考Demo)
 mBanner.setShowRect(x, y, w, h);
 mBanner.setListener(mBannerAdListener);// BannerAdListener mBannerAdListener;
 mBanner.load(request);
@@ -172,7 +172,7 @@ private:
     Interstitial& mInterstitial;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@magicdimMediationInt").build();
-//请注意Interstitial 对象和InterstitialAdListener对象的声明周期管理。
+//请注意Interstitial 对象和InterstitialAdListener对象的生命周期管理。
 //Interstitial mInterstitial;
 //InterstitialAdListener  mInterstitialAdListener;
 mInterstitial.setListener(mInterstitialAdListener);
@@ -201,7 +201,7 @@ private:
    NativeAd& mNativeAd;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@magicdimMediationNative").build();
-//请注意NativeAd 对象和NativeAdListener  对象的声明周期管理。
+//请注意NativeAd 对象和NativeAdListener  对象的生命周期管理。
 //NativeAd mNativeAd;
 //NativeAdListener  mNativeAdListener;
 mNativeAd.setListener(mNativeAdListener);
