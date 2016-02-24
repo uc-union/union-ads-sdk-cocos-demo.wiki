@@ -23,9 +23,9 @@
 
 #4.环境配置
 
-注意:
-1. AdSdk Library要求11 及以上SDK。
-2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
+>注意:
+>1. AdSdk Library要求11 及以上SDK。
+>2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
 目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
 ##4.1 SDK发布包说明
 UnionAds SDK发布包中包含三部分：SDK jar包， SDK C++ 源码， Demo。
@@ -58,7 +58,7 @@ compile 'path/to/unionads.*.*.*.jar'
 compile 'path/to/unionads-wrapper.*.*.*.jar'
 ```
 
-**注意：以上第三方（Google, Facebook)广告SDK的版本是经过测试的，请不要随意替换为其他版本的SDK。**   
+>注意：以上第三方（Google, Facebook)广告SDK的版本是经过测试的，请不要随意替换为其他版本的SDK。
 ##4.3 配置AndroidManifest.xml文件
 
  1. 加入相关权限设置   
@@ -124,7 +124,7 @@ screenLayout|uiMode|screenSize|smallestScreenSize"
 
 ##5.1 API使用说明
 
-**注意：必须在应用程序调用广告SDK的API之前通过调用AdSDK::init();初始化广告SDK，建议在应用程序初始化的时候。**   
+>注意：必须在应用程序调用广告SDK的API之前通过调用AdSDK::init();初始化广告SDK，建议在应用程序初始化的时候。
 
 ###5.1.1 条幅广告(Banner)
 广告SDK以AndroidView的形式提供条幅广告，以方便应用开发者可以灵活的设置广告的位置和大小。
@@ -153,7 +153,7 @@ mBanner.show();
 ###5.1.2 插屏广告(Interstitial)
 广告SDK以弹出对话框获或全屏UI的形式提供插屏广告。
 插屏广告的使用代码示例如下：   
-**注意：在onAdLoaded的时候要调用广告InterstitialAd的show方法，否则广告不会展示。**   
+>注意：在onAdLoaded的时候要调用广告InterstitialAd的show方法，否则广告不会展示。   
 ```cpp
 class InterstitialAdListener : public AdListener
 {public:
