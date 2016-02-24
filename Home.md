@@ -125,7 +125,7 @@ screenLayout|uiMode|screenSize|smallestScreenSize"
 
 ##5.1 API使用说明
 
->注意：必须在应用程序调用广告SDK的API之前通过调用AdSDK::init();初始化广告SDK，建议在应用程序初始化的时候。
+>注意：必须在应用程序调用广告SDK的API之前通过调用AdSDK::init();初始化广告SDK，建议在应用程序初始化的时候。   
 
 ###5.1.1 条幅广告(Banner)
 广告SDK以AndroidView的形式提供条幅广告，以方便应用开发者可以灵活的设置广告的位置和大小。
@@ -154,7 +154,8 @@ mBanner.show();
 ###5.1.2 插屏广告(Interstitial)
 广告SDK以弹出对话框获或全屏UI的形式提供插屏广告。
 插屏广告的使用代码示例如下：   
->注意：在onAdLoaded的时候要调用广告InterstitialAd的show方法，否则广告不会展示。   
+>注意：在onAdLoaded的时候要调用广告InterstitialAd的show方法，否则广告不会展示。      
+
 ```cpp
 class InterstitialAdListener : public AdListener
 {public:
