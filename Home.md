@@ -59,7 +59,8 @@ compile 'path/to/unionads.*.*.*.jar'
 compile 'path/to/unionads-wrapper.*.*.*.jar'
 ```
 
->注意：以上第三方（Google, Facebook)广告SDK的版本是经过测试的，请不要随意替换为其他版本的SDK。
+>注意：以上第三方（Google, Facebook)广告SDK的版本是经过测试的，请不要随意替换为其他版本的SDK。   
+
 ##4.3 配置AndroidManifest.xml文件
 
  1. 加入相关权限设置   
