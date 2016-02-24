@@ -23,10 +23,10 @@
 
 #4.环境配置
 
->注意:
->1. AdSdk Library要求11 及以上SDK。
+>注意:   
+>1. AdSdk Library要求11 及以上SDK。   
 >2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
-目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
+目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。   
 ##4.1 SDK发布包说明
 UnionAds SDK发布包中包含三部分：SDK jar包， SDK C++ 源码， Demo。
 * SDK Jar:
