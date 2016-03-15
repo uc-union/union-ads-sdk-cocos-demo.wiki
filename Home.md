@@ -148,7 +148,7 @@ LOCAL_SRC_FILES +=  $(SDK_SRC_CPP_ROOT)/impl/AdListenerProxy.cpp \
 ```
 >注意确保你的SDK_SRC_CPP_ROOT变量指向Union ads SDK中src-cpp对应的目录。      
 
-接下来，你就可以使用`ndk-build`构建你的so并同构Android Studio运行你的cocos2d程序了。
+接下来，你就可以使用`ndk-build`构建你的so并通过Android Studio运行你的cocos2d程序了。
 以上步骤，也可参考我们的示例工程[https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
 
 #5. API接口说明
