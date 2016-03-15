@@ -47,21 +47,21 @@ compile project(':libsdk');
 ##4.2 工程配置
 目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
 ###4.2.1 Union Ad接入         
-1. AndroidManifest.xml加入以下权限设置     
+ 1. AndroidManifest.xml加入以下权限设置     
 ```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 ```
-2. 在反混淆配置文件中加入
+ 2. 在反混淆配置文件中加入
 ```java
 -keep public class au.gp.** { *; }
 -dontwarn com.ucweb.union.**
 -keep class com.ucweb.union.** { *; }
 ```
 ###4.2.2 Google Ad接入
-1. 在AndroidManifest.xml的Application标签中加入以下子标签：     
+ 1. 在AndroidManifest.xml的Application标签中加入以下子标签：     
 ```xml
 <meta-data
   android:name="com.google.android.gms.version"
@@ -72,11 +72,11 @@ compile project(':libsdk');
 screenLayout|uiMode|screenSize|smallestScreenSize"
   android:theme="@android:style/Theme.Translucent" />
 ```
-2. 在你的项目工程的build.gradle中加入google sdk依赖
+ 2. 在你的项目工程的build.gradle中加入google sdk依赖
 ```gradle
 compile 'com.google.android.gms:play-services-ads:8.1.0'
 ```
-3. 在反混淆配置文件中加入
+ 3. 在反混淆配置文件中加入
 ```java
 # For Google Play Services
 -keep public class com.google.android.gms.ads.**{
@@ -88,21 +88,21 @@ compile 'com.google.android.gms:play-services-ads:8.1.0'
 }
 ```
 ###4.2.3 Facebook Ad接入
-1. 在AndroidManifest.xml的Application标签中加入以下子标签：             
+ 1. 在AndroidManifest.xml的Application标签中加入以下子标签：             
 ```xml
 <activity
   android:name="com.facebook.ads.InterstitialAdActivity"
   android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
 
-2. 在你的项目工程的build.gradle中加入facebook sdk依赖    
+ 2. 在你的项目工程的build.gradle中加入facebook sdk依赖    
 ```gradle
 compile 'com.facebook.android:audience-network-sdk:4.8.2'
 compile 'com.android.support:support-v4:22.2.1'
 ```
 >注意：广告SDK本次发布支持的是FaceBook广告SDK的4.8.2版本，在使用时，请不要下载其他版本替换。          
          
-3. 在反混淆配置文件中加入    
+ 3. 在反混淆配置文件中加入    
 ```java
 #For Facebook classes
 -keep public class com.facebook.ads.**{
