@@ -87,22 +87,23 @@ compile 'com.google.android.gms:play-services-ads:8.1.0'
 -keep public class com.google.ads.**{
    public *;
 }
-
+```
 ###4.2.3 Facebook Ad接入
-1. 在AndroidManifest.xml的Application标签中加入以下子标签：         
+1. 在AndroidManifest.xml的Application标签中加入以下子标签：             
 ```xml
 <activity
   android:name="com.facebook.ads.InterstitialAdActivity"
   android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
 
-2. 在你的项目工程的build.gradle中加入facebook sdk依赖
+2. 在你的项目工程的build.gradle中加入facebook sdk依赖    
 ```gradle
 compile 'com.facebook.android:audience-network-sdk:4.8.2'
 compile 'com.android.support:support-v4:22.2.1'
 ```
->注意：广告SDK本次发布支持的是FaceBook广告SDK的4.8.2版本，在使用时，请不要下载其他版本替换。       
-3. 在反混淆配置文件中加入
+>注意：广告SDK本次发布支持的是FaceBook广告SDK的4.8.2版本，在使用时，请不要下载其他版本替换。          
+         
+3. 在反混淆配置文件中加入    
 ```java
 #For Facebook classes
 -keep public class com.facebook.ads.**{
@@ -129,7 +130,7 @@ LOCAL_SRC_FILES +=  $(SDK_SRC_CPP_ROOT)/impl/AdListenerProxy.cpp \
                     $(SDK_SRC_CPP_ROOT)/impl/NativeAdRequestParamBuilder.cpp \
 #------------------------------------------------------------
 ```
->注意确保你的SDK_SRC_CPP_ROOT变量指向Union ads SDK中src-cpp对应的目录。
+>注意确保你的SDK_SRC_CPP_ROOT变量指向Union ads SDK中src-cpp对应的目录。      
 
 接下来，你就可以使用`ndk-build`构建你的so并同构Android Studio运行你的cocos2d程序了。
 以上步骤，也可参考我们的示例工程[https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
