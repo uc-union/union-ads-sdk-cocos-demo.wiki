@@ -30,11 +30,14 @@
 ##4.1 SDK工程获取
 Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so. 
 
-1. clone SDK工程   
-```
-git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
-```
-2. 将sdk工程加入到你的项目工程中。   
+ 1. clone SDK工程   
+
+  ```
+  git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
+  ```
+
+ 2. 将sdk工程加入到你的项目工程中。 
+  
 修改settings.gradle
 ```
 include ':libsdk'
@@ -46,15 +49,19 @@ compile project(':libsdk');
 ```
 ##4.2 工程配置
 目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
-###4.2.1 Union Ad接入         
+###4.2.1 Union Ad接入    
+     
  1. AndroidManifest.xml加入以下权限设置     
-```xml
+
+ ```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-```
+ ```
+
  2. 在反混淆配置文件中加入
+
 ```java
 -keep public class au.gp.** { *; }
 -dontwarn com.ucweb.union.**
@@ -62,7 +69,8 @@ compile project(':libsdk');
 ```
 ###4.2.2 Google Ad接入
  1. 在AndroidManifest.xml的Application标签中加入以下子标签：     
-```xml
+    
+ ```xml
 <meta-data
   android:name="com.google.android.gms.version"
   android:value="@integer/google_play_services_version" />
@@ -71,13 +79,17 @@ compile project(':libsdk');
   android:configChanges="keyboard|keyboardHidden|orientation|
 screenLayout|uiMode|screenSize|smallestScreenSize"
   android:theme="@android:style/Theme.Translucent" />
-```
- 2. 在你的项目工程的build.gradle中加入google sdk依赖
-```gradle
+ ```     
+
+ 2. 在你的项目工程的build.gradle中加入google sdk依赖     
+  
+ ```gradle
 compile 'com.google.android.gms:play-services-ads:8.1.0'
-```
- 3. 在反混淆配置文件中加入
-```java
+ ```     
+
+ 3. 在反混淆配置文件中加入            
+     
+ ```java
 # For Google Play Services
 -keep public class com.google.android.gms.ads.**{
    public *;
@@ -86,29 +98,34 @@ compile 'com.google.android.gms:play-services-ads:8.1.0'
 -keep public class com.google.ads.**{
    public *;
 }
-```
-###4.2.3 Facebook Ad接入
- 1. 在AndroidManifest.xml的Application标签中加入以下子标签：             
-```xml
+ ```
+
+###4.2.3 Facebook Ad接入   
+
+1. 在AndroidManifest.xml的Application标签中加入以下子标签： 
+            
+ ```xml
 <activity
   android:name="com.facebook.ads.InterstitialAdActivity"
   android:configChanges="keyboardHidden|orientation|screenSize" />
-```
+ ```
 
- 2. 在你的项目工程的build.gradle中加入facebook sdk依赖    
-```gradle
+2. 在你的项目工程的build.gradle中加入facebook sdk依赖    
+
+ ```gradle
 compile 'com.facebook.android:audience-network-sdk:4.8.2'
 compile 'com.android.support:support-v4:22.2.1'
-```
+ ```
 >注意：广告SDK本次发布支持的是FaceBook广告SDK的4.8.2版本，在使用时，请不要下载其他版本替换。          
          
- 3. 在反混淆配置文件中加入    
-```java
+3. 在反混淆配置文件中加入    
+
+ ```java
 #For Facebook classes
 -keep public class com.facebook.ads.**{
    public *;
 }
-```
+ ```
 ##4.3 Android.mk配置
 SDK的C++源码位于SDK工程下的src-cpp目录，其中public为API接口，impl为API实现。
 你需要在你的Android.mk中加入：
