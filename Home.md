@@ -28,54 +28,41 @@
 >2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
 目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。   
 
-##4.1 SDK发布包说明
-UnionAds SDK发布包中包含三部分：SDK jar包， SDK C++ 源码， Demo。
-* SDK Jar:
-SDK jar包括两个jar包，一个是原始的广告SDK jar包，一个是在原始SDK之上构建的的jni wrapper.
-* SDK C++ 源码：
-考虑到开发者会有不同CPU架构的打包需求以及C++源码并不涉及核心业务逻辑,广告SDK的C++ API及其实现我们以源码形式提供。开发者应当
-1. 将sdk-src-cpp/impl下的cpp作为源文件加入构建脚本。
-2. 将sdk-src-cpp/impl和sdk-src-cpp/public作为include目录加入构建脚本。
-* SDK Demo:
-SDK Demo是UnionAds SDK提供的供开发者参考API使用的示例工程，用户有接入或配置问题可参考Demo中相关配置。
+##4.1 SDK工程获取
+Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so. 
 
-##4.2 设置依赖工程及依赖库
-需要接入哪个广告网络，就将相应的配置加入工程gradle文件的dependencies中。
-
-**Google:**   
-```gradle
-compile 'com.google.android.gms:play-services-ads:8.1.0'
+1. clone SDK工程
 ```
-
-**Facebook:**   
-```gradle
-compile 'com.facebook.android:audience-network-sdk:4.8.2'
-compile 'com.android.support:support-v4:22.2.1'
+git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
 ```
-
-**Union:**   
-```gradle
-compile 'path/to/unionads.*.*.*.jar'
-compile 'path/to/unionads-wrapper.*.*.*.jar'
+2. 将sdk工程加入到你的项目工程中。
+修改settings.gradle
 ```
-
->注意：以上第三方（Google, Facebook)广告SDK的版本是经过测试的，请不要随意替换为其他版本的SDK。   
-
-##4.3 配置AndroidManifest.xml文件
-
- 1. 加入相关权限设置   
+include ':libsdk'
+project(':libsdk').projectDir = new File(settingsDir, 'sdk/android')
+```
+在你的项目工程的build.gradle中添加sdk工程依赖
+```
+compile project(':libsdk');
+```
+##4.2 工程配置
+目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
+###4.2.1 Union Ad接入         
+1. AndroidManifest.xml加入以下权限设置     
 ```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 ```
- 2. 在application节点中加入google ad和facebook   
-    ad相关的meta-data和Activity信息。
-接入不同广告网络需要执行的操作如下：
-
-**Google:**   
-在<Application>标签中加入以下子标签：
+2. 在反混淆配置文件中加入
+```java
+-keep public class au.gp.** { *; }
+-dontwarn com.ucweb.union.**
+-keep class com.ucweb.union.** { *; }
+```
+###4.2.2 Google Ad接入
+1. 在AndroidManifest.xml的Application标签中加入以下子标签：     
 ```xml
 <meta-data
   android:name="com.google.android.gms.version"
@@ -86,18 +73,11 @@ compile 'path/to/unionads-wrapper.*.*.*.jar'
 screenLayout|uiMode|screenSize|smallestScreenSize"
   android:theme="@android:style/Theme.Translucent" />
 ```
-**Facebook:**   
-在<application>标签中加入以下子标签：
-```xml
-<activity
-  android:name="com.facebook.ads.InterstitialAdActivity"
-  android:configChanges="keyboardHidden|orientation|screenSize" />
+2. 在你的项目工程的build.gradle中加入google sdk依赖
+```gradle
+compile 'com.google.android.gms:play-services-ads:8.1.0'
 ```
-**Union:**   
-无
-##4.4配置代码混淆规则
-接入不同广告网络需要在混淆配置文件中加入的内容如下：
-**Google:**   
+3. 在反混淆配置文件中加入
 ```java
 # For Google Play Services
 -keep public class com.google.android.gms.ads.**{
@@ -107,20 +87,52 @@ screenLayout|uiMode|screenSize|smallestScreenSize"
 -keep public class com.google.ads.**{
    public *;
 }
+
+###4.2.3 Facebook Ad接入
+1. 在AndroidManifest.xml的Application标签中加入以下子标签：         
+```xml
+<activity
+  android:name="com.facebook.ads.InterstitialAdActivity"
+  android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
-**Facebook:**   
+
+2. 在你的项目工程的build.gradle中加入facebook sdk依赖
+```gradle
+compile 'com.facebook.android:audience-network-sdk:4.8.2'
+compile 'com.android.support:support-v4:22.2.1'
+```
+>注意：广告SDK本次发布支持的是FaceBook广告SDK的4.8.2版本，在使用时，请不要下载其他版本替换。       
+3. 在反混淆配置文件中加入
 ```java
 #For Facebook classes
 -keep public class com.facebook.ads.**{
    public *;
 }
 ```
-**Union:**   
-```java
--keep public class au.gp.** { *; }
--dontwarn com.ucweb.union.**
--keep class com.ucweb.union.** { *; }
+##4.3 Android.mk配置
+SDK的C++源码位于SDK工程下的src-cpp目录，其中public为API接口，impl为API实现。
+你需要在你的Android.mk中加入：
 ```
+########################     sdk config      #################
+SDK_SRC_CPP_ROOT := $(LOCAL_PATH)/../../sdk/src-cpp
+
+LOCAL_C_INCLUDES += $(SDK_SRC_CPP_ROOT)/public \
+                    $(SDK_SRC_CPP_ROOT)/
+
+LOCAL_SRC_FILES +=  $(SDK_SRC_CPP_ROOT)/impl/AdListenerProxy.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/AdRequest.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/AdSDK.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/Banner.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/Interstitial.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/NativeAd.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/JNICommon.cpp \
+                    $(SDK_SRC_CPP_ROOT)/impl/NativeAdRequestParamBuilder.cpp \
+#------------------------------------------------------------
+```
+>注意确保你的SDK_SRC_CPP_ROOT变量指向Union ads SDK中src-cpp对应的目录。
+
+接下来，你就可以使用`ndk-build`构建你的so并同构Android Studio运行你的cocos2d程序了。
+以上步骤，也可参考我们的示例工程[https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
 
 #5. API接口说明
 
