@@ -26,16 +26,16 @@
 >注意:   
 >1. AdSdk Library要求11 及以上SDK。   
 >2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
-目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。   
 
 ##4.1 SDK工程获取
 Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so. 
 
-1. clone SDK工程
+1. clone SDK工程   
 ```
 git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
 ```
-2. 将sdk工程加入到你的项目工程中。
+
+2. 将sdk工程加入到你的项目工程中。   
 修改settings.gradle
 ```
 include ':libsdk'
