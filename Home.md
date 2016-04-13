@@ -8,3 +8,6 @@
 - [[API说明-2.2]]
 
 #### Current latest version： <u>2.2</u>
+
+- [[Integration Guide-2.2]]
+- [[API Reference-2.2]]
