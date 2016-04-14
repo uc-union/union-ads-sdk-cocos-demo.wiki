@@ -2,11 +2,11 @@
 
 ***
 
-#1.环境配置
+#1.Environment Configuration
 
->注意:   
->1. AdSdk Library要求11 及以上SDK。   
->2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
+>Note:   
+>1. AdSdk Library requires SDK 11 or above
+>2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are configurations for AndroidStudio. 
 
 ##1.1 SDK工程获取
 Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so.
@@ -62,17 +62,17 @@ Union广告SDK支持聚合Facebook和AdMob的广告,开发者可根据自己的�
 - **[[Facebook聚合指南]]**
 - **[[AdMob聚合指南]]**
 
-#2. 广告API接入说明
+#2. API Introduction
 
 **详细的API说明详见 [[API说明-2.2]]**
 
-##2.1 API使用说明
+##2.1 How to Use API
 
->注意：必须在应用程序调用广告SDK的API之前通过调用`AdSDK::init()`初始化广告SDK，建议在应用程序初始化的时候。   
+>Note: Use AdSDK::init(); before the app use AdSDK API to initialize AdSDK. Use during the initialization of the app.   
 
-###2.1.1 条幅广告(Banner)
-广告SDK以Android `View` 的形式提供条幅广告，以方便应用开发者可以灵活的设置广告的位置和大小。
-条幅广告的使用代码示例如下：
+###2.1.1 Banner
+Banner ad is provided to dvelopers in the form of Android View. Developers can set its placement and size with great flexibility. 
+Examples for banner ad codes are listed below,
 
 ```cpp
 class BannerAdListener : public AdListener
@@ -94,10 +94,10 @@ mBanner.setListener(mBannerAdListener);// BannerAdListener mBannerAdListener;
 mBanner.load(request);
 mBanner.show();
 ```
-###2.1.2 插屏广告(Interstitial)
-广告SDK以弹出对话框获或全屏UI的形式提供插屏广告。
-插屏广告的使用代码示例如下：   
->注意：在onAdLoaded的时候要调用广告InterstitialAd的show方法，否则广告不会展示。      
+###2.1.2 Interstitial
+Interstitial ad is displayed in the form of an inserted UI (half screen dialog box or full-screen UI). 
+Examples for interstitial codes are listed below,
+>Note: use InterstitialAd.show for onAdLoaded, otherwise ads cannot be displayed.    
 
 ```cpp
 class InterstitialAdListener : public AdListener
@@ -121,10 +121,10 @@ AdRequest& request =  AdRequest::newBuilder().pub("ssr@debuginterstitial").b
 mInterstitial.setListener(mInterstitialAdListener);
 mInterstitial.load(request);
 ```
-###2.1.3 原生广告(Native Ad)【实验性功能，未开放使用，请期待】
-原生广告是广告SDK提供的可定制性最强的广告，广告SDK只将广告相关的资源返回给应用开发者，由应用开发者自定义其位置，大小和排版。需要注意的是，由于广告SDK内部需要处理一些广告相关的事件，需要应用开发者 将最终展现广告的View与原生广告关联起来。   
-原生广告在发起请求的时候如果指定广告的大小（广告封面大图的大小），广告SDK会找出与该尺寸最匹配的广告返回。   
-原生广告的使用代码示例如下：   
+###2.1.3Native Ad【Experimental functions are being developed, coming soon】
+Native ads are the type of ads Ad SDK can offer, where developers enjoy the greatest flexibility. Ad SDK only returns the relevant sources of the ads to the developer, and developer himself would decide the placement, size and layout of the ads. When Native ads send out requests to designate the specific size for the ads using AdRequestCoverImageSize (the size of the image on the cover), the SDK would find the ads of the most suitable size.  
+By default, Native ads will download image resources for the cover image (if any). If the developer makes no request for cover image when sending out a request (using AdRequestOption.requestExtraResource), Ad SDK will not download cover images, instead, users need to download on their own.    
+Examples of native ad codes are as follows:   
 ```cpp
 class NativeAdListener : public AdListener
 {public:
