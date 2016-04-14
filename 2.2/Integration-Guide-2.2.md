@@ -25,22 +25,22 @@ Please follow the following steps strictly when integrating the sdk.
 ![接入流程图](https://github.com/uc-union/union-ads-sdk-demo/wiki/jieru-sequence.png)
 
 #4. Environment Configuration
-Note: 1. AdSdk Library requires SDK 11 or above
-      2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are configurations for AndroidStudio. 
+Note:>1. AdSdk Library requires SDK 11 or above
+     >2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are configurations for AndroidStudio. 
 Union Ad SDK currently supports three ad networks, Facebook, Google and Union. Developers can choose to integrate one or more of them. 
 
 ##4.1 SDK Package
 UnionAds SDK package consists of three parts：SDK jar, SDK C++  source codes, and Demo. 
 
-  SDK Jar
+>SDK Jar:
 SDK jar includes two jar packages, original Ad SDK jar, and a jni wrapper created on the original Ad SDK jar.
 
-  SDK C++  source codes:
+>SDK C++  source codes:
 Given than developers might have different requirements for CPU framework packaging, and that C++ source codes do not involve core business logic, the C++API of the Ad SDK and its implementation are provided in the form of source codes. Developers should,
-1.Add cpp (cpp < sdk-src-cpp/impl) as source file into Build Script. 
-2.Add sdk-src-cpp/impl & sdk-src-cpp/public as include directory into Build Script. 
+>1.Add cpp (cpp < sdk-src-cpp/impl) as source file into Build Script. 
+>2.Add sdk-src-cpp/impl & sdk-src-cpp/public as include directory into Build Script. 
 
-  SDK Demo:
+>SDK Demo:
 SDK Demo is the sample project in UnionAds SDK provided to developers to demonstrate the use of API. Users can refer to relevant configuration in Demo for any problems with integration or configuration. 
 
 ##4.2  Deploy Dependency Project and Library
