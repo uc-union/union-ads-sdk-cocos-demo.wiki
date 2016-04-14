@@ -32,23 +32,25 @@ Union Ad SDK currently supports three ad networks, Facebook, Google and Union. D
 ##4.1 SDK Package
 UnionAds SDK package consists of three parts：SDK jar, SDK C++  source codes, and Demo. 
 
- #SDK Jar
+  SDK Jar
 SDK jar includes two jar packages, original Ad SDK jar, and a jni wrapper created on the original Ad SDK jar.
 
- #SDK C++  source codes:
+  SDK C++  source codes:
 Given than developers might have different requirements for CPU framework packaging, and that C++ source codes do not involve core business logic, the C++API of the Ad SDK and its implementation are provided in the form of source codes. Developers should,
 1.Add cpp (cpp < sdk-src-cpp/impl) as source file into Build Script. 
 2.Add sdk-src-cpp/impl & sdk-src-cpp/public as include directory into Build Script. 
 
- #SDK Demo:
+  SDK Demo:
 SDK Demo is the sample project in UnionAds SDK provided to developers to demonstrate the use of API. Users can refer to relevant configuration in Demo for any problems with integration or configuration. 
 
 ##4.2  Deploy Dependency Project and Library
 |Ad network to be integrated |Action: (add to dependencies under gradle file）|Notes|
 |---|:---:|---|
-|Google||compile 'com.google.android.gms:play-services-ads:8.1.0'|
-|Fackbook|compile 'com.facebook.android:audience-network-sdk:4.9.+' compile 'com.android.support:support-v4:22.2.1'|
-|Union|compile 'path/to/unionads.*.*.*.jar' compile 'path/to/unionads-wrapper.*.*.*.jar'|x.x.x is the version number of UnionAds SDK jar package, please add into dependency project in the form of local file|
+|Google|compile 'com.google.android.gms:play-services-ads:8.1.0'|
+|Fackbook|compile 'com.facebook.android:audience-network-sdk:4.9.+' 
+compile 'com.android.support:support-v4:22.2.1'|
+|Union|compile 'path/to/unionads.*.*.*.jar' 
+compile 'path/to/unionads-wrapper.*.*.*.jar'|x.x.x is the version number of UnionAds SDK jar package, please add into dependency project in the form of local file|
 
 Note:the above third-party (Google, Facebook) Ad SDK versions have been tested. Please do not substitute them for other versions of SDK. 
 
