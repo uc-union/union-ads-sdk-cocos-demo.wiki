@@ -27,7 +27,7 @@ Builder& pub(const std::string& pub)
 **Instruction**：Set pub for request ad
 **Parameters**：   
 `pub`： Pub for ad request。   
-**Returned Value**：AdRequest::Builder实例对象的引用。   
+**Returned Value**：AdRequest::Builder object   
 
 
 ```cpp
@@ -36,7 +36,7 @@ Builder& testDeviceId(const std::string& testDeviceId)
 **Instruction**：Set deviceId for testing   
 **Parameters**：   
 `testDeviceId`： deviceId for testing   
-**Returned Value**：AdRequest::Builder实例对象的引用。   
+**Returned Value**：AdRequest::Builder object   
 
 ```cpp
 Builder& withParams(const Params& param)
@@ -44,7 +44,7 @@ Builder& withParams(const Params& param)
 **Instruction**：Set additional request parameters for the ad request. This parameter is created by additional Param builder, such as NativeAdRequestParamBuilder (Native ads come with additional ad request parameters). 
 **Parameters**：   
 `param`： Additional parameter。   
-**Returned Value**：`AdRequest::Builder`实例对象的引用。   
+**Returned Value**：`AdRequest::Builder` object    
 
 ###.3 Ad
 To identify an ad, you can load ad content via AdRequest. We usually use its sub-category, Banner, InterstitialAdial, NativeAd. But only Ad interface is visible. 
