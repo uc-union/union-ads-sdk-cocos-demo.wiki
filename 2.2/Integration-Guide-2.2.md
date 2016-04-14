@@ -1,4 +1,4 @@
-# Union广告SDK开发者接入文档(Cocos版）
+# Union Ad SDK Integration Guide for Developers (Cocos version）
 
 ***
 
@@ -8,31 +8,32 @@
 >1. AdSdk Library requires SDK 11 or above
 >2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are configurations for AndroidStudio. 
 
-##1.1 SDK工程获取
-Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so.
+##1.1 Get SDK Project 
+Union Ads SDK and Demo are released and hosted on github in the format of github project. All JNI-related codes and C++ codes are open, so that developers can build so. based on different CPU architecture. 
  
-  1.clone SDK工程     
+  1.clone SDK Project
 
 ```
   git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
 ```
 
-  2.将sdk工程加入到你的项目工程中。     
+  2.Add SDK project to your project.      
   
-修改settings.gradle
+Modify settings.gradle
 ```
   include ':libsdk'
   project(':libsdk').projectDir = new File(settingsDir, 'sdk/sdk')
 ```
-在你的项目工程的build.gradle中添加sdk工程依赖    
+Add sdk project dependency to the build.gradle of your project   
 
 ```
   compile project(':libsdk');
 ```
 
-##1.2 Android.mk配置
-SDK的C++源码位于SDK工程下的src-cpp目录，其中public为API接口，impl为API实现。
-你需要在你的Android.mk中加入：
+##1.2 Android.mk Configuration
+
+C++ source codes of the SDK lies in the src-cpp directory under the SDK project, public is the API interface, impl is the API implementation. 
+Add the following content to your Android.mk
 ```
 ########################     sdk config      #################
 SDK_SRC_CPP_ROOT := $(LOCAL_PATH)/../../sdk/src-cpp
@@ -50,21 +51,21 @@ LOCAL_SRC_FILES +=  $(SDK_SRC_CPP_ROOT)/impl/AdListenerProxy.cpp \
                     $(SDK_SRC_CPP_ROOT)/impl/NativeAdRequestParamBuilder.cpp \
 #------------------------------------------------------------
 ```
->注意确保你的SDK_SRC_CPP_ROOT变量指向Union ads SDK中src-cpp对应的目录。      
+>Make sure your SDK_SRC_CPP_ROOT variable points to the direcotry corresponding with src-cpp in Union ads SDK.
 
-接下来，你就可以使用`ndk-build`构建你的so并通过Android Studio运行你的cocos2d程序了。
-以上步骤，也可参考我们的示例工程[https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
+Next, you can use `ndk-build` to build your so and run your cocos2d program via Android Studio.
+Please refer to our sample project for more details, [https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
 
-##1.3 聚合第三方广告网络
+##1.3 Aggregate third-party ad-network
 
-Union广告SDK支持聚合Facebook和AdMob的广告,开发者可根据自己的需求选择聚合其中的一个或多个。
+Union Ads SDK supports the aggregation of Facebook & AdMob ads, developers can choose to aggregate one or more of them based on their needs.
 
-- **[[Facebook聚合指南]]**
-- **[[AdMob聚合指南]]**
+- **[[Facebook Aggregation Guide]]**
+- **[[AdMob Aggregation Guide]]**
 
 #2. API Introduction
 
-**详细的API说明详见 [[API说明-2.2]]**
+**Detailed API instructions please go to [[API Instructions-2.2]]**
 
 ##2.1 How to Use API
 
