@@ -1,64 +1,69 @@
-# Union广告SDK开发者接入文档(Cocos版）
+# Integration Guide for Developers V2.1.0(Cocos）
 
 
-#1.术语定义
+#1. Terms & Definitions
 
-|术语 / 定义|英文对应词|含义|
-|---|---|---|
-|开发者|App Developer	|应用开发者|
-|广告提供商|AD Provider|广告提供商|
-|广告位标识|Pub id|对应不同广告类型的标识.如使用banner、插屏广告，在设置广告位标识时就要设置对应类型的Pub id|
+|Term |Definition|
+|---|:---:|---|
+|App Developer|A developer of an app|
+|Ad Provider|The party who provides the ad|
+|Pub|Identifiers for various types of ads, such as banner, interstitial; Use corresponding Pub ID when setting up publisher IDs.|
 
-#2.功能简介
-广告SDK 旨在帮助应用开发者简单，快捷的接入广告功能，应用开发者只需简单几步操作即可完成不同类型的广告接入。
-目前广告SDK支持条幅广告（Banner)， 插屏广告(Interstitial Ad)以及原生广告(Native Ad)。
+# 2.Introduction
+Ad SDK aims at helping developers with simple and fast ad integration. With Ad SDK, developers only need to take a few simple steps to complete integration of various types of ads. 
+Currently, Ad SDK supports Banner, Interstitial Ads and Native Ads. 
 
- - 条幅广告是以Android `View`的形式提供给应用开发者，开发者可以自定义其位置，大小。
- - 插屏广告是以插入型UI（半屏对话框或者全屏UI）的形式展现，用户需要完成该UI的交互之后才能回到应用界面。
- - 原生广告则是将广告素材（文字，图片等）提供给应用开发者，由开发者自定义其展现形式的广告。
 
-#3.总体接入流程
-如下为广告SDK接入开发流程，请严格按照流程接入。
+ -Banner ad is provided to dvelopers in the form of Android View. Developers can set its placement and size with great flexibility. 
+Interstitial ad is displayed in the form of an inserted UI (half screen dialog box or full-screen UI). Users need to interact with the UI before they go back to the app interface. 
+
+ -Native ad is a type of ads customized by developers with ad materials (text, images) are provided.
+
+# 3.General Integration Process
+Please follow the following steps strictly when integrating the sdk.
+
 ![接入流程图](https://github.com/uc-union/union-ads-sdk-demo/wiki/jieru-sequence.png)
 
-#4.环境配置
+#4. Environment Configuration
+Note: 1. AdSdk Library requires SDK 11 or above
+      2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are configurations for AndroidStudio. 
+Union Ad SDK currently supports three ad networks, Facebook, Google and Union. Developers can choose to integrate one or more of them. 
 
->注意:   
->1. AdSdk Library要求11 及以上SDK。   
->2. AndroidStudio已然成为官方IDE，cocos2dx sdk也提供了AndroidStudio的工程，所以以下配置均是针对AndroidStudio的配置。
+##4.1 SDK Package
+UnionAds SDK package consists of three parts：SDK jar, SDK C++  source codes, and Demo. 
 
-##4.1 SDK工程获取
-Union Ads SDK以及Demo以github工程的方式发布并托管在github上，所有JNI相关代码及C++代码全部开源，以方便开发者构建不同CPU架构的so. 
+ #SDK Jar
+SDK jar includes two jar packages, original Ad SDK jar, and a jni wrapper created on the original Ad SDK jar.
 
- 1. clone SDK工程     
-```
-  git clone https://github.com/uc-union/union-ads-sdk-cocos-sdk.git
-```
+ #SDK C++  source codes:
+Given than developers might have different requirements for CPU framework packaging, and that C++ source codes do not involve core business logic, the C++API of the Ad SDK and its implementation are provided in the form of source codes. Developers should,
+1.Add cpp (cpp < sdk-src-cpp/impl) as source file into Build Script. 
+2.Add sdk-src-cpp/impl & sdk-src-cpp/public as include directory into Build Script. 
 
- 2. 将sdk工程加入到你的项目工程中。     
-  
-修改settings.gradle
-```
-  include ':libsdk'
-  project(':libsdk').projectDir = new File(settingsDir, 'sdk/sdk')
-```
-在你的项目工程的build.gradle中添加sdk工程依赖    
+ #SDK Demo:
+SDK Demo is the sample project in UnionAds SDK provided to developers to demonstrate the use of API. Users can refer to relevant configuration in Demo for any problems with integration or configuration. 
 
-```
-  compile project(':libsdk');
-```
-##4.2 工程配置
-目前Union广告SDK支持Facebook, Google和Union三个广告网络，开发者可以选择性的接入其中的一个或多个。
-###4.2.1 Union Ad接入    
+##4.2  Deploy Dependency Project and Library
+|Ad network to be integrated |Action: (add to dependencies under gradle file）|Notes|
+|---|:---:|---|
+|Google||compile 'com.google.android.gms:play-services-ads:8.1.0'|
+|Fackbook|compile 'com.facebook.android:audience-network-sdk:4.9.+' compile 'com.android.support:support-v4:22.2.1'|
+|Union|compile 'path/to/unionads.*.*.*.jar' compile 'path/to/unionads-wrapper.*.*.*.jar'|x.x.x is the version number of UnionAds SDK jar package, please add into dependency project in the form of local file|
+
+Note:the above third-party (Google, Facebook) Ad SDK versions have been tested. Please do not substitute them for other versions of SDK. 
+
+##4.3 Configure AndroidManifest.xml File
      
- 1. AndroidManifest.xml加入以下权限设置     
+1. Add the relevant permissions settings
 
- ```xml
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
- ```
+```
+<!-- Configuration Permission For Union Sdk -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+```
+
 
  2. 在反混淆配置文件中加入
 
