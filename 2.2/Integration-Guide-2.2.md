@@ -47,10 +47,8 @@ SDK Demo is the sample project in UnionAds SDK provided to developers to demonst
 |Ad network to be integrated |Action: (add to dependencies under gradle file）|Notes|
 |---|:---:|---|
 |Google|compile 'com.google.android.gms:play-services-ads:8.1.0'|
-|Fackbook|compile 'com.facebook.android:audience-network-sdk:4.9.+' 
-compile 'com.android.support:support-v4:22.2.1'|
-|Union|compile 'path/to/unionads.*.*.*.jar' 
-compile 'path/to/unionads-wrapper.*.*.*.jar'|x.x.x is the version number of UnionAds SDK jar package, please add into dependency project in the form of local file|
+|Fackbook|compile 'com.facebook.android:audience-network-sdk:4.9.+' compile 'com.android.support:support-v4:22.2.1'|
+|Union|compile 'path/to/unionads.*.*.*.jar' compile 'path/to/unionads-wrapper.*.*.*.jar'|x.x.x is the version number of UnionAds SDK jar package, please add into dependency project in the form of local file|
 
 Note:the above third-party (Google, Facebook) Ad SDK versions have been tested. Please do not substitute them for other versions of SDK. 
 
