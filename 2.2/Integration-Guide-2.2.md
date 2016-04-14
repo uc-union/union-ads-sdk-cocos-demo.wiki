@@ -61,12 +61,12 @@ Please refer to our sample project for more details, [https://github.com/uc-unio
 
 Union Ads SDK supports the aggregation of Facebook & AdMob ads, developers can choose one or more of them to aggregate based on their needs.
 
-- **[[Facebook Aggregation Guide]]**
-- **[[AdMob Aggregation Guide]]**
+- **[Facebook Aggregation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/Facebook-Aggregation-Guide)**
+- **[AdMob Aggregation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/AdMob-Aggregation-Guide)**
 
 #2. API Introduction
 
-**Detailed API instructions please go to [[API Instructions-2.2]]**
+**Detailed API instructions please go to [[API Reference-2.2]]**
 
 ##2.1 How to Use API
 
