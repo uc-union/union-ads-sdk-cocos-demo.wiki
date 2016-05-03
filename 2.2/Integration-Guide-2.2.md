@@ -96,7 +96,7 @@ mBanner.setListener(mBannerAdListener);// BannerAdListener mBannerAdListener;
 mBanner.load(request);
 mBanner.show();
 ```
-For more sample code, please refer to[BannerDemo](https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L185)
+For more sample code, please refer to [BannerDemo](https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L185)
 ###2.1.2 Interstitial
 Interstitial ad is displayed in the form of an popup UI (half screen dialog or full-screen UI). 
 Examples for interstitial codes are listed below,
@@ -123,7 +123,7 @@ AdRequest& request =  AdRequest::newBuilder().pub("ssr@debuginterstitial").b
 mInterstitial.setListener(mInterstitialAdListener);
 mInterstitial.load(request);
 ```
-For more sample code, please refer to[InterstitialDemo](https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L192)
+For more sample code, please refer to [InterstitialDemo](https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L192)
 ###2.1.3Native Ad【Experimental functions are being developed, coming soon】
 
 Native ads are the type of ads Ad SDK can offer, where developers enjoy the greatest flexibility. Ad SDK only returns the relevant sources of the ads to the developer, and developer himself would decide the placement, size and layout of the ads. When Native ads send out requests to designate the specific size for the ads using AdRequestCoverImageSize (the size of the image on the cover), the SDK would find the ads of the most suitable size.  
