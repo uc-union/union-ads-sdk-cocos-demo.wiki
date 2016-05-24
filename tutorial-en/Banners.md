@@ -2,7 +2,7 @@
 
 > Note: Be sure that SDK is **initialzed** correctly, see [[Initialize SDK]].
 
-Banner ad is provided to dvelopers in the form of Android `View`. Developers can set its placement and size with great flexibility.
+Banner ad is provided to dvelopers in the form of rectangle view. Developers can set its placement and size with great flexibility.
 
 Example codes are listed below, for a complete example please refer to **[Banner Demo][banner-demo]**
 
