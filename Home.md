@@ -8,14 +8,6 @@
   Ad SDK provides various of adapted versions to satisfy different demand on Android developing, if you need 
 the general version Android SDK or Unity3d version SDK, please refer [here][union-ads-sdk-demo].
 
-### 2. 接入文档 / Integration Guide
-
-##### 当前最新版本 / Latest version： <u>2.3</u>
-
-- [[接入文档-2.3]] / [[Integration Guide-2.3]]
-- [[接入文档-2.2]] / [[Integration Guide-2.2]]
-- [[API说明-2.2]] / [[API Reference-2.2]]
-
 更多SDK相关信息，请参考[这里][union-ads-sdk-demo]。
 
 More SDK related information, please refer [here][union-ads-sdk-demo].
