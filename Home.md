@@ -10,8 +10,9 @@ the general version Android SDK or Unity3d version SDK, please refer [here][unio
 
 ### 2. 接入文档 / Integration Guide
 
-##### 当前最新版本 / Latest version： <u>2.2</u>
+##### 当前最新版本 / Latest version： <u>2.3</u>
 
+- [[接入文档-2.3]] / [[Integration Guide-2.3]]
 - [[接入文档-2.2]] / [[Integration Guide-2.2]]
 - [[API说明-2.2]] / [[API Reference-2.2]]
 
