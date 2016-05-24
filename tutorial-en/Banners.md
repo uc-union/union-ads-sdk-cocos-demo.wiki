@@ -28,7 +28,8 @@ mBanner.show();
 ```
 
 > NOTE:
-> 1. **ssr@debugbanner** is a test id, **be sure that use the one which developer applied for in product code**.
+
+> **ssr@debugbanner** is a test id, **be sure that use the one which developer applied for in product code**.
 
 ## DEMO
 
