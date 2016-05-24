@@ -38,7 +38,7 @@ mInterstitial.load(request);
 
 Once you run the [demo project][demo-project-link] and show the interstitial ad, you should see something like this:
 
-![interstitial-example](https://github.com/uc-union/union-ads-sdk-cocos-demo/wiki/ci.png)
+![interstitial-example](https://github.com/uc-union/union-ads-sdk-cocos-demo/wiki/res/ci.png)
 
 [int-demo]: https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L192
 [demo-project-link]: https://github.com/uc-union/union-ads-sdk-cocos-demo
