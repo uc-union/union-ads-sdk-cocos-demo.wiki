@@ -212,14 +212,16 @@ const std::string& getIconUrl() const
 const std::vector<Image>& getCovers() const
 ```
 **Instruction**：Get all ad covers, in normal condition, Ad SDK will return serveral covers in different size, you can choose one or more to use from them. 
+
 **Return Value**： Covers for ad.  
 
 ```cpp
 Image filterImageBySize(int width, int height) const
 ```
 **Instruction**： Filter covers with specified size, if any cover matches, return the matched one, or else return a invalid `Image`, you can use the method `isValid` to judge if an image is valid or not.
-**Return Value**：   
-`width`： Expect image width，in dip。   
-`height`： Expect image height，in dip。    
-**Return Value**：Filter result image, use `isValid` to judge if the image is valid。  
 
+**Parameter**：   
+`width`： Expect image width，in dip。   
+`height`： Expect image height，in dip。 
+   
+**Return Value**：Filter result image, use `isValid` to judge if the image is valid。  
