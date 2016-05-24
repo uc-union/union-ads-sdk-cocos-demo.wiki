@@ -34,7 +34,7 @@ mBanner.show();
 
 Once you run the [demo project][demo-project-link] and show the banner ad, you should see something like this:
 
-![banner-example](https://github.com/uc-union/union-ads-sdk-demo/wiki/cb.png)
+![banner-example](https://github.com/uc-union/union-ads-sdk-cocos-demo/wiki/res/cb.png)
 
 [banner-demo]: https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L185
 [demo-project-link]: https://github.com/uc-union/union-ads-sdk-cocos-demo
