@@ -1,8 +1,6 @@
 ## Initialization
 
-Union Ad SDK **MUST be initialzed** correctly, or it may cause **unexpected crash**.
-
-Ad SDK must be initialized before any other AdSDK APIs invoked.  
+Union Ad SDK **MUST be initialzed** before any other AdSDK APIs invoked, or it may cause **unexpected crash**.
 
 Example codes are listed below, for a complete example please refer to **[SDK init][sdk-init]**
 
@@ -18,7 +16,7 @@ Example codes are listed below, for a complete example please refer to **[SDK in
 
 - Follow our guide on [[Native Ads]] to add native ads in your app.
 
-- See [FAQ]() to know about the frequently asked questions.
+- See [FAQ](https://github.com/uc-union/union-ads-sdk-demo/wiki/FAQ) to know about the frequently asked questions.
 
 - See [[API reference]] to explore all APIs in Union Ad SDK.
 
