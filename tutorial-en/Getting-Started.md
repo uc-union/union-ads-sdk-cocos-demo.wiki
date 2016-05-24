@@ -52,4 +52,10 @@ LOCAL_SRC_FILES +=  $(SDK_SRC_CPP_ROOT)/impl/AdListenerProxy.cpp \
 Next, you can use `ndk-build` to build your native library and run your cocos2d program via Android Studio.
 Please refer to our sample project for more details, [https://github.com/uc-union/union-ads-sdk-cocos-demo](https://github.com/uc-union/union-ads-sdk-cocos-demo)。
 
+## Next Steps
+
+- See [Mediation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/Mediation-Guide) to know about how to integrate ad from Facebook and AdMob.
+
+- Follow our guide on [[Initialize SDK]] to start sdk integration.
+
 
