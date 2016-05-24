@@ -218,10 +218,10 @@ const std::vector<Image>& getCovers() const
 ```cpp
 Image filterImageBySize(int width, int height) const
 ```
-**Instruction**： Filter covers with specified size, if any cover matches, return the matched one, or else return a invalid `Image`, you can use the method `isValid` to judge if an image is valid or not.
+**Instruction**： Filter covers with specified size, if any cover matches, return the matched one, or else return a invalid `Image`, you can use the method `Image::isValid` to judge if an image is valid or not.
 
 **Parameter**：   
 `width`： Expect image width，in dip。   
 `height`： Expect image height，in dip。 
    
-**Return Value**：Filter result image, use `isValid` to judge if the image is valid。  
+**Return Value**：Filter result image, use `Image::isValid` to judge if the image is valid。  
