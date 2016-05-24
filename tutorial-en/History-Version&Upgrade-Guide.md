@@ -2,7 +2,7 @@
 ### v2.3
 
 * remove `NativeAdRequestOptionBuilder`.
-* add `ImageFilter`, support filter image by user-defined size.
+* add `Image`, `NativeAd::getCovers`,`NativeAd::filterImageBySize`, support filter image by user-defined size.
 
 ### v2.2
 
