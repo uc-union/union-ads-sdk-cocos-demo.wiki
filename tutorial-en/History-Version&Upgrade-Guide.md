@@ -1,7 +1,7 @@
 ## Versions
 ### v2.3
 
-* remove `NativeAdRequestOptionBuilder`.
+* remove `NativeAdRequestOptionBuilder` and `NativeAd::getCoverUrl` API.
 * add `Image`, `NativeAd::getCovers`,`NativeAd::filterImageBySize`, support filter image by user-defined size.
 
 ### v2.2
