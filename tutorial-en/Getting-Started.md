@@ -5,7 +5,7 @@
 >2. AndroidStudio has become the official IDE，cocos2dx sdk also provides AndroidStudio project. The following configurations are all for AndroidStudio. 
 
 ##1.1 Get SDK Project 
-Union Ads SDK and Demo are released and hosted on github in the format of github project. All JNI-related codes and C++ codes are open, so that developers can build native library based on different CPU architecture. 
+Union Ads SDK and Demo are released and hosted on github in the format of github project. All JNI-related codes and C++ source code are open, so that developers can build native library based on different CPU architecture. 
  
   1.clone SDK Project
 
