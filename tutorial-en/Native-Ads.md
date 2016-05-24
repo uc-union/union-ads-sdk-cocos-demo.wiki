@@ -1,4 +1,5 @@
 ## Integration Guide
+【Experimental functions are being developed, coming soon】
 
 > Note: Be sure that SDK is **initialzed** correctly, see [[Initialize SDK]].
 
@@ -47,7 +48,7 @@ The SDK provide a helper method`NativeAd::filterImageBySize` to help developer t
 
 Once you run the [demo project][demo-project-link] and show the native ad, you should see something like this:
 
-![native-ads-example](https://github.com/uc-union/union-ads-sdk-cocos-demo/wiki/cn.png)
+![native-ads-example](https://github.com/uc-union/union-ads-sdk-cocos-demo/wiki/res/cn.png)
 
 [native-demo]: ttps://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L197
 [demo-project-link]: https://github.com/uc-union/union-ads-sdk-cocos-demo
