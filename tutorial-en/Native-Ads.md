@@ -42,6 +42,8 @@ Developer can get all the cover images  by `NativeAd::getCovers()` method. And d
 
 The SDK provide a helper method`NativeAd::filterImageBySize` to help developer to simplify filtering images by passing the expected width & height (dp).
 
+> Note:
+
 > `NativeAd::filterImageBySize` may return a invalid `Image` if can not find a matched image approached to expected width & height, developer can use `Image::isValid` to judge if an image is valid or not.
 
 ## DEMO
