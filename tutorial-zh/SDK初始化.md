@@ -21,4 +21,4 @@ Union广告SDK在使用任何广告功能前**必须初始化**，否则会引�
 - 查看 [[API说明]] 以了解详细的API说明
 
 
-[sdk-init]: https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L185
+[sdk-init]: https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L29
