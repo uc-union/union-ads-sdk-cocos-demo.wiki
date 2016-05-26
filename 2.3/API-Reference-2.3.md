@@ -235,7 +235,7 @@ Image filterImageBySize(int width, int height) const
    
 **Return Value**：Filter result image, use `Image::isValid` to judge if the image is valid。  
 
-###.8 Util
+###.9 Util
 
 A helper class for conversion from dip to pixel.
 
