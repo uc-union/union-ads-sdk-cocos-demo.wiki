@@ -135,6 +135,14 @@ void setShowRect(int x, int y, int w, int h)
 `h`： banner的显示区域的高度，坐标以像素为单位。   
 
 ```cpp
+void setShowPosition(int x, int y)
+```
+**使用**：设置banner显示区域的起点， banner显示区域的长度和宽度为banner自身的长度和宽度。  
+**参数**：   
+`x`： banner的显示区域的左上角x坐标，坐标以像素为单位。   
+`y`： banner的显示区域的左上角y坐标，坐标以像素为单位。   
+
+```cpp
 void show()
 ```
 **使用**：显示广告，在广告加载成功之后调用。   
@@ -185,3 +193,12 @@ Image filterImageBySize(int width, int height) const
 `height`： 期望的图片高度，以dip为单位。    
 **返回值**：过滤的结果图,使用isValid判断这个图片是否有效。   
 
+###.9 Util
+工具类，用于将dip转换为相应的pixel值。
+
+主要接口及参数说明：
+```cpp
+int dp2Pixel(int dp)
+```
+**使用**：获取指定dip值在当前设备上的pixel值。   
+**返回值**：pixel值。 
