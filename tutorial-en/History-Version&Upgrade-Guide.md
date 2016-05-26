@@ -3,6 +3,8 @@
 
 * remove `NativeAdRequestOptionBuilder` and `NativeAd::getCoverUrl` API.
 * add `Image`, `NativeAd::getCovers`,`NativeAd::filterImageBySize`, support filter image by user-defined size.
+* add `Banner::setShowPosition(int x, int y)` API, developer and display a banner more conveniently.
+* add `Util` class to provide a simple dip to pixel conversion function.
 
 ### v2.2
 
