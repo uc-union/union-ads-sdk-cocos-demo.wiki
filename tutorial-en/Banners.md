@@ -26,10 +26,10 @@ mBanner.setListener(mBannerAdListener);// BannerAdListener mBannerAdListener;
 mBanner.load(request);
 ```
 
-> NOTE:
+> NOTE:        
 
-> Remember to call Banner::show when ad is loaded, or it'll not display to the screen.
-> **ssr@debugbanner** is a test id, **be sure that use the one which developer applied for in product code**.
+> 1. Remember to call Banner::show when ad is loaded, or it'll not display to the screen.         
+> 2. **ssr@debugbanner** is a test id, **be sure that use the one which developer applied for in product code**.         
 > The demo code above only shows how to display a banner at the top of an UI page, if you want to display a banner 
 at the bottom of an UI page, see [Display a bottom banner](https://github.com/uc-union/union-ads-sdk-cocos-demo/blob/master/demo/jni/src/DemoScene.cpp#L223).
 
