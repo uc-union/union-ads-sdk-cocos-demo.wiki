@@ -163,6 +163,15 @@ void setShowRect(int x, int y, int w, int h)
 `h`： Height of the display area for the banner ad, measured in pixels   
 
 ```cpp
+void setShowPosition(int x, int y)
+```
+**Instruction**：Set the start point of display area for banner..   
+**Parameter**：   
+`x`： X coordinate on the upper left corner of the display area for banner ads, measured in pixels.   
+    
+`y`： Y coordinate on the upper left corner of the display area for banner ads, measured in pixels.  
+
+```cpp
 void show()
 ```
 **Instruction**：Display ads, use after ads are successfully loaded.   
@@ -225,3 +234,17 @@ Image filterImageBySize(int width, int height) const
 `height`： Expect image height，in dip。 
    
 **Return Value**：Filter result image, use `Image::isValid` to judge if the image is valid。  
+
+###.8 Util
+
+A helper class for conversion from dip to pixel.
+
+Main interface and parameters：
+
+```cpp
+int dp2Pixel(int dp)
+```
+
+**Instruction**：convert dip to pixel.
+
+**Return Value**：pixel value for specified dip value.
