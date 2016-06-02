@@ -1,1 +1,5 @@
 *Thumb*
+*.swp
+*.swo
+*.pdf
+**/tmp/

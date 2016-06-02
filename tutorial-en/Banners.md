@@ -8,21 +8,21 @@ Example codes are listed below, for a complete example please refer to **[Banner
 
 ```cpp
 class BannerAdListener : public AdListener
-{public:
+{
+public:
     BannerAdListener(Banner& banner) : mBanner(banner){}
     virtual ~BannerAdListener(){}
     virtual void onLoaded() override{mBanner.show();}
     virtual void onClosed() override{}
     virtual void onOpened() override{}
     virtual void onClicked() override{}
-   virtual void onError(const AdError& error) override{}
+    virtual void onError(const AdError& error) override{}
 private:
     Banner& mBanner;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@debugbanner").build();
-//Banner mBanner;
 mBanner.setShowPosition(0,0);
-mBanner.setListener(mBannerAdListener);// BannerAdListener mBannerAdListener;
+mBanner.setListener(mBannerAdListener);
 mBanner.load(request);
 ```
 

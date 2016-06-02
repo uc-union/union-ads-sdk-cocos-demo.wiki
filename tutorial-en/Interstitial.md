@@ -8,7 +8,8 @@ Example codes are listed below, for a complete example please refer to **[int-de
 
 ```cpp
 class InterstitialAdListener : public AdListener
-{public:
+{
+public:
     InterstitialAdListener(Interstitial& interstitial) : mInterstitial(interstitial){}
     virtual ~InterstitialAdListener(){}
     virtual void onLoaded() override{
@@ -17,13 +18,11 @@ class InterstitialAdListener : public AdListener
     virtual void onClosed()  override{}
     virtual void onOpened() override{}
     virtual void onClicked() override{}
-   virtual void onError(const AdError& error)  override{}
+    virtual void onError(const AdError& error)  override{}
 private:
     Interstitial& mInterstitial;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@debuginterstitial").build();
-//Interstitial mInterstitial;
-//InterstitialAdListener  mInterstitialAdListener;
 mInterstitial.setListener(mInterstitialAdListener);
 mInterstitial.load(request);
 ```

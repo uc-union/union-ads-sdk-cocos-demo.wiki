@@ -9,7 +9,8 @@ Example codes are listed below, for a complete example please refer to **[Native
 
 ```cpp
 class NativeAdListener : public AdListener
-{public:
+{
+public:
     NativeAdListener(NativeAd& nativeAd) : mNativeAd(nativeAd){}
     virtual ~NativeAdListener(){}
     virtual void onLoaded() override{
@@ -22,14 +23,11 @@ class NativeAdListener : public AdListener
     virtual void onClosed()  override{}
     virtual void onOpened() override{}
     virtual void onClicked() override{}
-   virtual void onError(const AdError& error)  override{}
+    virtual void onError(const AdError& error)  override{}
 private:
    NativeAd& mNativeAd;
 };
 AdRequest& request =  AdRequest::newBuilder().pub("ssr@debugnative").build();
-
-//NativeAd mNativeAd;
-//NativeAdListener  mNativeAdListener;
 mNativeAd.setListener(mNativeAdListener);
 mNativeAd.load(request);
 ```
