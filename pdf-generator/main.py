@@ -100,7 +100,7 @@ def PreprocessFile(config, src, dest):
   with open(AdjustPath(dest), 'w') as output:
     output.write(content)
 
-def PreProcessMdFiles(config):
+def ProcessMdFiles(config):
   global src_lang_md_files
   global dest_lang_md_files
   for i in range(len(config['lang_md_files'])):
@@ -154,14 +154,14 @@ def DownloadMdFile(config):
     if len(items) > 1:
       name = items[0]
       url = items[1]
-      print name,url
+      print '    Download ' + name + ' from ' + url
       md_dir = AdjustPath(config['md_dir'])
       dest = os.path.join(md_dir, name)
-      os.system(('wget %s -O %s' % (url, dest)).encode('utf-8'))
+      os.system(('wget -q %s -O %s' % (url, dest)).encode('utf-8'))
       download_files.append(dest)
       config['lang_md_files'][i] = name
 
-def Prepare(config):
+def Preprocess(config):
   global src_lang_md_files
   global dest_lang_md_files
   os.system('rm -rf %s' % tmp_dir)
@@ -170,7 +170,9 @@ def Prepare(config):
   for file in config['lang_md_files']:
     src_lang_md_files.append(os.path.join(config['md_dir'], file))
     dest_lang_md_files.append(os.path.join(tmp_dir, file))
- 
+
+def Postprocess(confit):
+   ClearDownloadFiles() 
 
 def LoadConfig(path):
   return json.load(file(AdjustPath(path)))
@@ -182,14 +184,19 @@ def ParseOptions():
   return options 
 
 def DoMain():
+  # parse option
   options = ParseOptions()
   if not options:
     return
+  # load config  
   config = LoadConfig(options.config_file)
-  Prepare(config)
-  PreProcessMdFiles(config)
+  # 1. pre process
+  Preprocess(config)
+  # 2. process 
+  ProcessMdFiles(config)
   MergeAllMdFiles(config)
-  
+  # 3. post process
+  Postprocess(config); 
     
 if __name__ == "__main__":
   DoMain()

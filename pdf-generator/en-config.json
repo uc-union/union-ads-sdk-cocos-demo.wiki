@@ -1,14 +1,14 @@
 {
   "lang_md_files" : [
     "Getting-Started.md",
-    "Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-zh/Mediation-Guide.md",
-    "Facebook-Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-zh/Facebook-Mediation-Guide.md",
-    "AdMob-Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-zh/AdMob-Mediation-Guide.md",
+    "Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-en/Mediation-Guide.md",
+    "Facebook-Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-en/Facebook-Mediation-Guide.md",
+    "AdMob-Mediation-Guide.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-en/AdMob-Mediation-Guide.md",
     "Initialize-SDK.md",
     "Banners.md",
     "Interstitial.md",
     "Native-Ads.md",
-    "FAQ.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-zh/FAQ.md"
+    "FAQ.md#https://raw.githubusercontent.com/wiki/uc-union/union-ads-sdk-demo/tutorial-en/FAQ.md"
   ],
   "next_step":"Next Steps",
   "api_reference_title":"API Reference",  
