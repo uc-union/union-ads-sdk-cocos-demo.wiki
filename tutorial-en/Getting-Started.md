@@ -54,7 +54,7 @@ Please refer to our sample project for more details, [https://github.com/uc-unio
 
 ### Next Steps
 
-- See [Mediation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/Mediation-Guide) to know about how to integrate ad from Facebook and AdMob.
+- See [[Mediation Guide]] to know about how to integrate ad from Facebook and AdMob.
 
 - Follow our guide on [[Initialize SDK]] to start sdk integration.
 
