@@ -2,9 +2,9 @@
 
 - [[History Version&Upgrade Guide]]
 - [[Getting Started]]
-- [Mediation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/Mediation-Guide)
-    + [Facebook Mediation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/Facebook-Aggregation-Guide)
-    + [AdMob Mediation Guide](https://github.com/uc-union/union-ads-sdk-demo/wiki/AdMob-Aggregation-Guide)
+- [[Mediation Guide]]
+    + [[Facebook Mediation Guide]]
+    + [[AdMob Mediation Guide]]
 - [[Initialize SDK]]
 - [[Banners]]
 - [[Interstitial]]
@@ -17,9 +17,9 @@
 
 - [[历史版本&升级指南]]
 - [[新手入门]]
-- [聚合指南](https://github.com/uc-union/union-ads-sdk-demo/wiki/%E8%81%9A%E5%90%88%E6%8C%87%E5%8D%97)
-    + [Facebook聚合指南](https://github.com/uc-union/union-ads-sdk-demo/wiki/Facebook%E8%81%9A%E5%90%88%E6%8C%87%E5%8D%97) 
-    + [AdMob聚合指南](https://github.com/uc-union/union-ads-sdk-demo/wiki/AdMob%E8%81%9A%E5%90%88%E6%8C%87%E5%8D%97)
+- [[聚合指南]]
+    + [[Facebook聚合指南]]
+    + [[AdMob聚合指南]]
 - [[SDK初始化]]
 - [[横幅广告]]
 - [[插屏广告]]
