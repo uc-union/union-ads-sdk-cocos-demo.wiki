@@ -1,4 +1,9 @@
 ## Versions
+
+### v2.4
+
+* add video ad support (vungle, adcolony, unity)
+
 ### v2.3
 
 * remove `NativeAdRequestOptionBuilder` and `NativeAd::getCoverUrl` API.
