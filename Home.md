@@ -33,7 +33,7 @@ Ad SDK provides various of adapted variant to satisfy different demand on Androi
 
 3. **Unity3D verion**
 
-    For Android games which based on Unity3D, more detials for [union-ads-sdk-unity-demo][union-ads-sdk-unity-demo-link]
+    For Android games which based on Unity3D, more detials for [union-ads-sdk-unity-demo][union-ads-sdk-unity-demo-link].
 
 ### 教程
 
@@ -58,7 +58,7 @@ Ad SDK provides various of adapted variant to satisfy different demand on Androi
 
 1. **Cocos2D适配版本**
 
-    为基于Cocos2D开发的Android游戏程序设计植入使用.
+    为基于Cocos2D开发的Android游戏程序设计植入使用。
 
 2. **通用版本**
 
@@ -66,7 +66,7 @@ Ad SDK provides various of adapted variant to satisfy different demand on Androi
 
 3. **Unity3D适配版本**
 
-    为基于Unity3D开发的Android游戏程序设计植入使用，详情请见 [union-ads-sdk-unity-demo][union-ads-sdk-unity-demo-link]
+    为基于Unity3D开发的Android游戏程序设计植入使用，详情请见 [union-ads-sdk-unity-demo][union-ads-sdk-unity-demo-link]。
 
 [union-ads-sdk-unity-demo-link]: https://github.com/uc-union/union-ads-sdk-unity-demo/wiki
 [union-ads-sdk-demo-link]: https://github.com/uc-union/union-ads-sdk-demo/wiki
